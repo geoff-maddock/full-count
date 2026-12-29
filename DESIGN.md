@@ -1,4 +1,6 @@
 # FULL COUNT
+**Spoilers ahead.** This file gives away the whole plot. [Play it first](https://geoff-maddock.github.io/full-count/).
+
 A real-time thriller in one hour of Game Seven. First person, 3D, browser. One HTML file.
 
 **Pitch.** You are Casey Rourke, a federal event-security agent on a dull post at the last game of
@@ -128,7 +130,7 @@ The voice engine guesses at names, so `tools/say.mjs` corrects its sounds (Rourk
 - Left field scoring follows the runners. A dropped second ball scores a run only if the first was dropped too; a dropped third always scores one. `node tests/leftfield.mjs` checks all eight mixes.
 - Relay sketch and relays never overlap (`node tests/pass.mjs` takes pictures at three sizes).
 - Clearing the save also clears the copy in memory. Closing the case file brings markers back on All-Star.
-- Open and optional: finer hair, sweat on faces, real company names on the towers if shared widely, source not in git.
+- Open and optional: finer hair, sweat on faces, real company names on the towers.
 
 ## Endings and epilogue (Dec 29)
 - `src/endings.js` holds ten scenes: four last pages (win or loss, all gates or not) and six early losses (relay, evacuation, off the case, wrong name, Parrot, Denny). `failEnd(id,...)` plays an early loss before its "Try again" page; `playNight(res,flags,pts)` plays a last page and then the epilogue.

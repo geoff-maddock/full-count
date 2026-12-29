@@ -5,3 +5,4 @@ dist/
 assets/vo/todo.json
 assets/vo/*.tmp.wav
 assets/vo/*.part.mp3
+site/index.html
