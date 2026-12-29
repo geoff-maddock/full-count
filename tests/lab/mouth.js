@@ -1,0 +1,2 @@
+const K=['priya','ruth','pell','dutch'],SH=[{},{open:.25},{open:.45},{wide:.35,open:.2},{wide:.7},{oo:.6},{oo:.5,open:.3}];const w=280,h=240;L.begin(w*SH.length,h*K.length);
+K.forEach((k,r)=>{L.clear();const p=L.add(k,0,0,0);L.light(0,0);p.look=new THREE.Vector3(-.4,1.6,3);L.sim(p,1.5);const N=H.m.morphs;SH.forEach((s,i)=>{for(const m of p.face)for(let j=0;j<N.length;j++)if(['open','wide','oo'].includes(N[j]))m.morphTargetInfluences[j]=s[N[j]]||0;const hp=p.headPos(new THREE.Vector3());L.view(i*w,r*h,w,h,[hp.x-.12,hp.y-.03,hp.z+.62],[hp.x,hp.y-.05,hp.z],16);});});

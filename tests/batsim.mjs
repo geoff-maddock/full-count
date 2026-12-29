@@ -1,0 +1,8 @@
+// hitters of different skill in every place you bat: node tests/batsim.mjs <final|derby|inning|cage> <level> <timing sd> <aim sd> [chase rate]
+import {boot} from './play.mjs';import fs from 'fs';const [what,lv,t,a,ch]=process.argv.slice(2);const {b,p}=await boot('',480,270);await p.evaluate(fs.readFileSync('tests/bot.js','utf8'));await p.evaluate(fs.readFileSync('tests/special.js','utf8'));
+const r=await p.evaluate(async([what,lv,t,a,ch])=>{const G=FC.G;G.opt.level=lv;Object.assign(BOT,{t,a,chase:ch,fast:1});const out=[],T0=performance.now();for(let i=0;i<40;i++){if(performance.now()-T0>25000)break;G.ended=null;
+ if(what=='final'){const h=i%4;FC.begin(7);G.s.flags={ch4:1,cage:1,walt:h>0?1:0,pull:h>1?1:0,marlow:h>2?1:0};localStorage.setItem('fullcount.save',JSON.stringify({s:G.s}));FC.begin(7,true);const c0=G.s.clock;const q=await BOT.run(400,1/30,()=>G.ended);out.push([h,G.ended?.gates,G.ended?.win?1:0,document.querySelector('#end .grid')?.innerText.split('\n').slice(-0).join(' ').match(/LAST AT-BAT (\S+)/i)?.[1]||q]);}
+ else if(what=='cage'){FC.title();G.cageTest();const c0=G.time;await BOT.run(200,1/30,()=>G.mode=='play');out.push([G.s.flags.cage||0,Math.round(G.time-c0)]);}
+ else{G.startPractice(what);await BOT.run(600,1/30,()=>G.ended);const e=G.ended;out.push(e?[what=='derby'?e.hr:e.runs,e.n,e.best]:'?');}
+ if(window.__err)return[window.__err];}return out;},[what,+lv,+t,+a,+(ch??.3)]);
+const k=what=='final'?[1,2]:[0];console.log(what,'level',lv,'timing',t,'aim',a,'games',r.length,'average',k.map(i=>(r.reduce((s,x)=>s+(+x[i]||0),0)/r.length).toFixed(2)).join(' '),JSON.stringify(r));await b.close();

@@ -1,0 +1,26 @@
+{
+  "name": "full-count",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@fontsource/barlow-condensed": "^6.0.1",
+    "@fontsource/special-elite": "^6.0.0",
+    "esbuild": "^0.28.2",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "kokoro-js": "^1.2.1",
+    "playwright-core": "^1.66.1"
+  }
+}

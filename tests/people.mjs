@@ -1,0 +1,2 @@
+import {boot} from './play.mjs';const {b,p}=await boot();
+await p.evaluate(()=>{FC.G.mode='cut';FC.G.noWalk=true;document.querySelector('#title').remove();const ids=(new URLSearchParams(location.search).get('ids')||'w0,w1,w2,w3,w4,w5,w6,w7').split(',');ids.forEach((id,i)=>{const q=FC.G.walkers.looks.find(l=>l.m==id);const m=FC.npc(q&&/^w\d$/.test(id)?{...q,cap:undefined}:id);m.at(-4+i*1.1,0,-60,0);m.setPose('idle');});FC.G.cutCam(k=>{k.position.set(-.2,1.5,-54);k.lookAt(-.2,1,-60);k.fov=60;});});await p.run(.5);await p.shot('ppl');await b.close();

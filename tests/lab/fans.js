@@ -1,0 +1,1 @@
+const w=320,h=420;L.begin(w*8,h*2);const W=new L.Walkers(L.scene,1,{L:100,at:()=>({x:0,z:-50})},0,1,0);W.show(false);for(let i=0;i<16;i++){L.clear();const p=L.add(W.looks[i],0,0,0);L.light(0,0);p.setPose('idle');L.sim(p,1);const hp=p.headPos(new THREE.Vector3());L.view((i%8)*w,Math.floor(i/8)*h,w,h,[-.6,hp.y+.05,2],[0,hp.y-.22,0],24);}

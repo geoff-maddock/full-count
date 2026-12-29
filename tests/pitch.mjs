@@ -1,0 +1,10 @@
+// film strip of one pitch from the batter's box: node tests/pitch.mjs name [level] [type]. Top rows: the pitcher, up close. Bottom rows: what the batter sees
+import {boot,SP} from './play.mjs';import {execSync} from 'child_process';const name=process.argv[2]||'pitch',lv=+(process.argv[3]??1),ty=process.argv[4]||'fast';const {b,p}=await boot('',1280,720);p.on('pageerror',e=>console.log('ERR',e.message));
+await p.evaluate(l=>{FC.G.opt.level=l;FC.G.startPractice('free');},lv);const step=(s,c)=>p.evaluate(([s,c])=>FC.run(s,1/60,c?eval('()=>'+c):null),[s,c]);
+await p.evaluate(t=>{FC.G.forcePitch={ty:t,x:.05,y:.8};FC.G.bg.on(e=>{if(e=='windup')window.WU=FC.G.time;if(e=='release')window.RL=FC.G.time;});},ty);await step(30,'window.WU');
+const rel=1.62;const files=[[],[]];const cap=async(k,i,clip)=>{await p.evaluate(()=>{FC.render();});await p.screenshot({path:`${SP}pt-${k}${i}.png`,clip});files[k].push(`${SP}pt-${k}${i}.png`);};
+let now=0;const to=async t=>{if(t>now)await step(t-now);now=t;};const c0=await p.evaluate(()=>{const v=FC.G.cam.position.clone().set(-.1,1.3,-17.4).project(FC.G.cam);return[(v.x*.5+.5)*innerWidth,(-v.y*.5+.5)*innerHeight];});const zc={x:c0[0]-120,y:c0[1]-125,width:240,height:250};
+for(let i=0;i<12;i++){await to(rel*(i/12));await cap(0,i,zc);}
+await step(5,'window.RL');now=0;const fly=await p.evaluate(()=>FC.G.fp.st.Tc);for(let i=0;i<9;i++){if(i==0){await step(5,'window.RL');now=0;}await to(fly*(i/8)*.99);await cap(1,i,{x:320,y:100,width:640,height:620});}
+const T=(l,c,w,h,o)=>execSync(`ffmpeg -y -loglevel error ${l.map(f=>'-i '+f).join(' ')} -filter_complex "${l.map((f,i)=>`[${i}:v]scale=${w}:${h}[a${i}]`).join(';')};${l.map((f,i)=>`[a${i}]`).join('')}xstack=inputs=${l.length}:layout=${l.map((f,i)=>`${(i%c)*w}_${Math.floor(i/c)*h}`).join('|')}:fill=black" ${o}`);
+for(let i=0;i<9;i++){await step(i<4?.28:.2);await cap(0,12+i,zc);}T(files[0],7,300,312,`${SP}${name}-a.png`);T(files[1],5,380,368,`${SP}${name}-b.png`);console.log('release',rel,'flight',fly.toFixed(2),await p.evaluate(()=>window.__err||'no errors'));await b.close();

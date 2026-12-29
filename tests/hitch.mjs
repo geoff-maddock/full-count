@@ -1,0 +1,4 @@
+// finds long frames in the opening minutes, with what was on screen
+import {open} from './shot.mjs';const {b,p}=await open('file://'+process.cwd()+'/dist/full-count.html',1512,860,{dpr:2});await p.waitForFunction('window.READY',{timeout:30000});
+await p.evaluate(()=>{window.H=[];let l=performance.now();const f=()=>{const q=performance.now();if(q-l>70)H.push([Math.round(q/100)/10,Math.round(q-l),FC.G.mode,FC.G.renderer.info.programs.length,FC.G.renderer.info.memory.textures,document.querySelector('#sub')?.innerText.slice(0,50)]);l=q;requestAnimationFrame(f);};requestAnimationFrame(f);});
+await p.mouse.click(1200,300);await p.waitForTimeout(3000);await p.click('#ng');await p.waitForTimeout(14000);await p.evaluate(()=>{for(let i=0;i<80;i++)setTimeout(()=>FC.UI.askSkip(),i*300);});await p.waitForTimeout(26000);console.log((await p.evaluate(()=>H)).map(x=>x.join(' | ')).join('\n'));await b.close();

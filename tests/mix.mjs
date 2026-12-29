@@ -1,0 +1,5 @@
+// loudness of each sound bus while the game plays in real time
+import {open} from './shot.mjs';const {b,p}=await open('file://'+process.cwd()+'/dist/full-count.html',960,540);await p.waitForFunction('window.READY');await p.click('#ng');
+await p.evaluate(()=>{const{ac,bus,master}=FC.A.dbg();window.R={};for(const[k,n]of[...Object.entries(bus),['master',master]]){const a=ac.createAnalyser();a.fftSize=2048;n.connect(a);const d=new Float32Array(2048);const o=R[k]={sq:0,n:0,pk:0,on:0};setInterval(()=>{a.getFloatTimeDomainData(d);let s=0;for(const v of d){s+=v*v;o.pk=Math.max(o.pk,Math.abs(v));}s/=2048;if(k!='voice'||s>1e-4){o.sq+=s;o.n++;}},50);}});
+const rep=async t=>{console.log(t,await p.evaluate(()=>Object.fromEntries(Object.entries(R).map(([k,o])=>{const r=[(10*Math.log10(o.sq/o.n)).toFixed(1)+' dB','peak '+o.pk.toFixed(2)];o.sq=o.n=o.pk=0;return[k,r.join(' ')];}))));};
+await p.waitForTimeout(9000);await rep('intro');await p.waitForTimeout(15000);await rep('radio on concourse');await p.evaluate(()=>FC.A.tension(4));await p.waitForTimeout(10000);await rep('high tension');console.log(await p.evaluate(()=>window.__err));await b.close();

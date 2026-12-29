@@ -1,0 +1,7 @@
+// the first-person hands: node tests/hands.mjs 6|7
+import {boot} from './play.mjs';import fs from 'fs';const n=+process.argv[2];const {b,p}=await boot();const E=['ollie','duke','relay','gatesheet','stub','meter','diagram','clip','permit','cues','wrist','release','log','tape','repeater'];const cut={2:3,3:8,4:11,5:13,6:15,7:15}[n]||0;
+await p.evaluate(fs.readFileSync('tests/bot.js','utf8'));await p.evaluate(([n,e])=>{FC.begin(n);FC.G.s.evidence=e;FC.G.s.flags={walt:1,pull:1,marlow:1,ch4:n>4?1:0};localStorage.setItem('fullcount.save',JSON.stringify({s:FC.G.s}));FC.begin(n,true);BOT.fast=1;},[n,E.slice(0,cut)]);await p.evaluate(fs.readFileSync('tests/special.js','utf8'));
+let i=0;const at=async(cond,extra=0,s=400)=>{const r=await p.evaluate(([s,c])=>BOT.run(s,1/20,eval('()=>'+c)),[s,cond]);if(extra)await p.run(extra);await p.shot(`h${n}-${i++}`);if(r!='ok')console.log(n,i-1,cond,r);};
+if(n==6){await at("(()=>{let r=0;FC.G.scene.traverse(m=>{if(m.geometry?.type=='RingGeometry'&&m.visible)r=1;});return r&&FC.bg.ball.position.y<9&&FC.bg.live?.T>3&&FC.bg.live.t>FC.bg.live.T-.7;})()",.0);for(let k=0;k<3;k++){await p.evaluate(()=>{FC.G.player.pitch=.25;});await p.run(.18);await p.shot('h6-'+i++);}}
+if(n==7){await at('FC.G.fp',.2);await at('FC.G.fp?.st?.sw',.03,60);for(let k=0;k<3;k++){await p.run(.06);await p.shot('h7-'+i++);}for(const k of['click']){await p.run(1);await p.evaluate(()=>{FC.G.input.click=true;});for(let q=0;q<5;q++){await p.run(.045);await p.shot('hy-'+q);}}}
+await b.close();

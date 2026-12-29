@@ -1,0 +1,13 @@
+// close stills of key moments: node tests/stills.mjs <chapter>
+import {boot} from './play.mjs';import fs from 'fs';const n=+process.argv[2];const {b,p}=await boot();const E=['ollie','duke','relay','gatesheet','stub','meter','diagram','clip','permit','cues','wrist','release','log','tape','repeater'];const cut={2:3,3:8,4:11,5:13,6:15,7:15}[n]||0;
+await p.evaluate(fs.readFileSync('tests/bot.js','utf8'));await p.evaluate(([n,e])=>{FC.begin(n);FC.G.s.evidence=e;FC.G.s.flags={walt:1,pull:1,marlow:1,ch4:n>4?1:0};localStorage.setItem('fullcount.save',JSON.stringify({s:FC.G.s}));FC.begin(n,true);BOT.fast=1;},[n,E.slice(0,cut)]);await p.evaluate(fs.readFileSync('tests/special.js','utf8'));
+let i=0;const at=async(cond,extra=0,s=400)=>{const r=await p.evaluate(([s,c])=>BOT.run(s,1/20,eval('()=>'+c)),[s,cond]);if(extra)await p.run(extra);await p.shot(`s${n}-${i++}`);if(r!='ok')console.log(n,i-1,cond,r);};
+const obj=s=>`(FC.G.s.obj||'').startsWith('${s}')`;const nohide="!document.querySelector('#talk.hide')";
+if(n==2){await at(obj('Search the phone')+"&&!document.querySelector('#prompt').classList.contains('hide')",.1);await at(obj('Follow the elec')+"&&[...FC.G.npcs].some(w=>w._test)",1.5);await at(`FC.G.inter&&${nohide}`,.5);await p.evaluate(()=>{FC.G.inter.act(['show']);});await p.run(.3);await p.shot('s2-'+i++);}
+if(n==3){await at("FC.G.player.zone=='service'&&"+obj('Search the pyro')+"&&FC.G.mode=='play'",3);await at(obj('Chase'),1);await at('FC.G.ded',.3);await at("FC.G.s.obj.startsWith('Find out')&&FC.G.mode=='play'&&FC.G.s.flags.crowd",.6);}
+if(n==4){await at("FC.G.mode=='talk'",2);await at(obj('Search the suite')+"&&FC.G.mode=='play'",1.2);await at(`FC.G.inter&&${nohide}`,.5);await at("FC.G.s.obj=='Stop the evacuation'&&FC.G.choice",.5);}
+if(n==5){await at("FC.G.mode=='talk'",4);await at(obj('Trace')+"&&FC.G.uses.length",1.5);await at('FC.G.ded',.3);await at("FC.G.s.obj=='Search Post One'&&FC.G.mode=='play'",1);}
+if(n==6){await at("FC.G.mode=='talk'",3);await at(obj('Get three outs')+"&&FC.G.mode=='play'",1);await p.evaluate(()=>{FC.G.player.pitch=.15;});await at("(()=>{let r=0;FC.G.scene.traverse(m=>{if(m.geometry?.type=='RingGeometry'&&m.visible)r=1;});return r;})()",1.2);await at(`FC.G.inter&&${nohide}`,.5);}
+if(n==7){await at('FC.G.fp',.5);await at('FC.G.mode=="cut"&&FC.bg.score.h>3',1.5);await at("document.querySelector('#sub').innerText.includes('Watch your step')",.5);await at("FC.G.ended",.5);}
+if(n==1){await at(obj('Find the lost'),.2);await at("FC.G.mode=='talk'",2);await at("FC.G.player.bino",.6);await at("document.querySelector('#sub').innerText.includes('tip line')",1.2);}
+await b.close();

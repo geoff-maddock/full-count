@@ -1,0 +1,3 @@
+import {chromium} from 'playwright-core';import fs from 'fs';fs.mkdirSync('/tmp/full-count',{recursive:true});
+export async function open(url,w=1280,h=720,o={}){const b=await chromium.launch({channel:'chrome',headless:true,args:['--use-angle=metal','--enable-gpu','--ignore-gpu-blocklist','--allow-file-access-from-files','--autoplay-policy=no-user-gesture-required']});const p=await b.newPage({viewport:{width:w,height:h},deviceScaleFactor:o.dpr||1});p.on('pageerror',e=>console.log('PAGEERROR',e.stack||e));p.on('console',m=>{if(m.type()=='error')console.log('ERR',m.text().slice(0,1500));});await p.goto(url);return{b,p};}
+export const SP='/tmp/full-count/';

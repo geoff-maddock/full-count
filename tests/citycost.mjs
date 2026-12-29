@@ -1,0 +1,6 @@
+// draw time and shimmer of the city from fixed views: node tests/citycost.mjs a.html [b.html]
+import {open} from './shot.mjs';const V={plate:[-.3,1.68,3.35,.3,.26,-10,32],home:[0,3,14,10,14,-120,62],tele:[0,14,20,60,24,-350,26],water:[62,2.2,-94,90,8,-300,60],upper:[-30,26,14,60,14,-200,58]};
+for(const f of process.argv.slice(2)){const {b,p}=await open('file://'+f+'?test&mute',1512,860,{dpr:2});const t0=Date.now();await p.waitForFunction('window.READY',{timeout:60000});const load=await p.evaluate(()=>performance.now());await p.evaluate(()=>{FC.begin(1);FC.run(1);});
+ for(const[n,v]of Object.entries(V)){const r=await p.evaluate(v=>{const G=FC.G,gl=G.renderer.getContext(),px=new Uint8Array(4);let dx=0;G.cutCam(c=>{c.position.set(...v.slice(0,3));c.lookAt(v[3]+dx,v[4],v[5]);c.fov=v[6];});FC.run(.1);const t=[];for(let i=0;i<70;i++){const a=performance.now();FC.render();gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);t.push(performance.now()-a);}t.splice(0,15);t.sort((a,b)=>a-b);
+   return[t[27].toFixed(1),t[52].toFixed(1),G.renderer.info.render.calls,G.renderer.info.render.triangles];},v);console.log(f.split('/').slice(-3)[0],n,'median ms',r[0],'95%',r[1],'calls',r[2],'tris',r[3]);}
+ console.log('ready after',load.toFixed(0),'ms');await b.close();}

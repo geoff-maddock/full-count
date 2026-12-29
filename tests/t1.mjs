@@ -1,0 +1,2 @@
+import {boot} from './play.mjs';const {b,p}=await boot();await p.run(3);await p.shot('t-title');
+await p.evaluate(()=>FC.begin(1));await p.run(2.5);await p.shot('t-card');await p.run(6);await p.shot('t-intro');console.log(await p.st());for(let i=0;i<14;i++){await p.run(2);const s=await p.st();if(s.mode=='play'||s.err)break;}await p.run(4);await p.shot('t-call');console.log(await p.st());await p.run(30);await p.shot('t-play');console.log(await p.st());await b.close();

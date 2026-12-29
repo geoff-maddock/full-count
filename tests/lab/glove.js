@@ -1,0 +1,1 @@
+const {makeGlove}=L;const w=420;L.begin(w*4,w);L.light(0,0);const g=makeGlove('#7d4a22',120);g.position.set(0,1.1,0);g.rotation.x=Math.PI;L.scene.add(g);[[.8,.1,0],[-.8,.1,0],[.5,.2,.6],[-.5,.3,.6]].forEach((d,i)=>L.view(i*w,0,w,w,[d[0],1.2+d[1],d[2]],[0,1.18,0],24));g.removeFromParent();

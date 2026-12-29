@@ -1,0 +1,2 @@
+const K=['marlow','walt','lind','pell','priya','tavares','ruth','dutch','ollie','dad','duke','decoy1','decoy2','decoy3'];const w=300,h=380;L.begin(w*7,h*4);
+K.forEach((k,i)=>{L.clear();const p=L.add(k,i*3,0,0);L.light(i*3,0);p.look=new THREE.Vector3(i*3-.4,1.6,3);L.sim(p,1.5);const hp=p.headPos(new THREE.Vector3());const c=i%7,r=Math.floor(i/7);L.view(c*w,r*2*h,w,h,[hp.x-.25,hp.y+.03,hp.z+1.05],[hp.x,hp.y-.03,hp.z],24);L.view(c*w,(r*2+1)*h,w,h,[i*3-1,1.35,5.2],[i*3,p.scale*.93,0],23);});

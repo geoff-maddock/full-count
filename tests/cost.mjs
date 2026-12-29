@@ -1,0 +1,7 @@
+// time to draw one frame in a close-up and in the busy concourse: node tests/cost.mjs a.html [b.html ...]
+import {open} from './shot.mjs';import fs from 'fs';const files=process.argv.slice(2);const res={};
+for(let round=0;round<3;round++)for(const f of files){const {b,p}=await open('file://'+f+'?test&mute',1512,860,{dpr:2});await p.waitForFunction('window.READY',{timeout:30000});await p.evaluate(fs.readFileSync('tests/bot.js','utf8'));
+ const time=n=>p.evaluate(()=>{const gl=FC.G.renderer.getContext(),px=new Uint8Array(4),t=[];for(let i=0;i<90;i++){const a=performance.now();FC.render();gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);t.push(performance.now()-a);}t.splice(0,20);t.sort((a,b)=>a-b);return[t[35],t[66]];}).then(v=>((res[n]??={})[f]??=[]).push(v));
+ await p.evaluate(()=>{FC.begin(8);BOT.fast=1;});await p.evaluate(fs.readFileSync('tests/special.js','utf8'));const r=await p.evaluate(()=>BOT.run(200,1/20,()=>document.querySelector('#sub:not(.hide)')?.innerText.includes('machine went red')));await p.evaluate(()=>FC.run(.3,1/30));await time('closeup '+r);
+ await p.evaluate(()=>FC.begin(9));const q=await p.evaluate(()=>BOT.run(60,1/20,()=>FC.G.mode=='play'&&!FC.G.player.frozen));await p.evaluate(()=>FC.run(.3,1/30));await time('concourse '+q);await b.close();}
+for(const n in res)for(const f in res[n])console.log(n,f.split('/').slice(-3,-2)[0],'median ms',res[n][f].map(v=>v[0].toFixed(1)).join(' '),'| 95% ms',res[n][f].map(v=>v[1].toFixed(1)).join(' '));

@@ -1,0 +1,5 @@
+const w=200,h=300,N=12;L.begin(w*N,h*6);const row=(r,k,pose,ts,cam,o={},v=0,yaw=0,at=[0,.95,.3])=>{L.clear();const p=L.add(k,0,0,yaw,o);L.light(0,0);p.setPose(v?'idle':pose=='windup'?'windup':'idle');if(pose=='swing')p.setPose('stance');L.sim(p,1);p.setPose(pose);p.poseT=0;const st=1/120;const f=()=>{if(v)p.root.position.z+=v*st;};if(v)L.sim(p,1.5,st,f);let t=0;p.poseT=0;for(let i=0;i<N;i++){while(t<ts[i]){f();p.update(st);t+=st;}const z=p.root.position.z;if(v)L.light(0,z);L.view(i*w,r*h,w,h,[cam[0],cam[1],cam[2]+(v?z:0)],[at[0],at[1],at[2]+(v?z:0)],25);}};
+const lin=(a,b)=>Array.from({length:N},(_,i)=>a+(b-a)*i/(N-1));
+row(0,'marlow','walk',lin(0,1.05),[-4.8,1.2,0],{},1.35);row(1,'H1','run',lin(0,.62),[-4.8,1.2,0],{},7);
+row(2,'H0','windup',[0,.2,.4,.55,.66,.78,.86,.93,1.0,1.1,1.36,1.8],[-5.4,1.3,1.2],{glove:1},0,0,[0,1,.8]);row(3,'H0','windup',[0,.2,.4,.55,.66,.78,.86,.93,1.0,1.1,1.36,1.8],[-1,1.5,7],{glove:1},0,0,[0,1,.8]);
+row(4,'A3','swing',[0,.05,.09,.12,.15,.175,.2,.24,.29,.36,.45,.6],[0.6,1.5,5.2],{bat:1,helmet:'#c9480f',cap:undefined},0,0,[.1,1,0]);row(5,'H2','throw',[0,.06,.12,.18,.24,.28,.32,.38,.46,.6,.8,1],[-5,1.3,.5],{glove:1});

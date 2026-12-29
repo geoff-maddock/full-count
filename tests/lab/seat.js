@@ -1,0 +1,3 @@
+const w=420,h=420;L.begin(w*4,h*2);const V=(c,r,pos,at,f)=>L.view(c*w,r*h,w,h,pos,at,f);
+const m=L.add('marlow',0,0,0);L.light(0,0);m.look=new THREE.Vector3(-.4,1.6,3);L.sim(m,1.5);const hp=m.headPos(new THREE.Vector3());V(0,0,[hp.x-.6,hp.y+.05,hp.z+.5],[hp.x,hp.y+.01,hp.z-.03],22);V(1,0,[hp.x+.75,hp.y+.05,hp.z+.1],[hp.x,hp.y+.01,hp.z-.03],22);V(2,0,[hp.x,hp.y+.05,hp.z+.8],[hp.x,hp.y+.01,hp.z-.03],22);V(3,0,[hp.x-.5,hp.y+.1,hp.z-.7],[hp.x,hp.y+.01,hp.z-.03],22);
+L.clear();['sit','sitlean'].forEach((q,i)=>{const p=L.add('lind',i*4,0,0,{});p.pose=q;p.look=new THREE.Vector3(i*4-.3,1.6,2.2);L.light(i*4,0);L.sim(p,2);V(i*2,1,[i*4-.6,1.6,3],[i*4,.9,0],28);V(i*2+1,1,[i*4+3,1.1,.3],[i*4,.8,.1],28);});

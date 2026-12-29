@@ -1,0 +1,5 @@
+// studio pictures of the people: node tests/lab.mjs <file with a function body> <out.png>
+import {chromium} from 'playwright-core';import fs from 'fs';import {execSync} from 'child_process';const D='/tmp/full-count/';
+if(!process.env.NB)execSync(`ENTRY=tests/lab.js OUT=${D}lab.html node build.mjs --dev`);
+const b=await chromium.launch({channel:'chrome',headless:true,args:['--use-angle=metal','--ignore-gpu-blocklist','--enable-unsafe-swiftshader']});const p=await b.newPage({viewport:{width:800,height:600}});p.on('pageerror',e=>console.log('ERR',e.stack?.slice(0,600)));p.on('console',m=>{if(['error','warning'].includes(m.type()))console.log(m.text().slice(0,900));});await p.goto('file://'+D+'lab.html');await p.waitForFunction('window.READY',null,{timeout:60000});
+for(let i=2;i<process.argv.length;i+=2){const r=await p.evaluate(`(async()=>{const L=LAB,{P,THREE,H}=L;${fs.readFileSync(process.argv[i],'utf8')}\nreturn L.R.domElement.toDataURL('image/jpeg',.9);})()`);fs.writeFileSync(D+process.argv[i+1],Buffer.from(r.split(',')[1],'base64'));}await b.close();
