@@ -1,7 +1,22 @@
 # Full Count
 
-A first-person thriller set in the last hour of Game Seven. Run `npm install` and `node build.mjs`, then open `dist/full-count.html` in Chrome. It needs a
-mouse and keyboard, and no internet connection.
+**[Play it in your browser](https://geoff-maddock.github.io/full-count/)**
+
+[![Full Count: an undercover agent talks into a radio at home plate of a night ballpark, with the Pittsburgh skyline behind the outfield](site/cover.jpg)](https://geoff-maddock.github.io/full-count/)
+
+A first-person thriller set during Game Seven of the World Series at PNC Park. You are Casey Rourke, a security
+agent on a quiet post, when a call says something will happen at the last out. Follow the clues over your radio,
+tail and question people, go undercover as a player, and find out who is behind it before the game ends.
+
+It's free and there's nothing to install. You need a computer with a keyboard and mouse. It was made and tested in
+Chrome, and the page is about 25 MB, so give it a moment to load.
+
+- Seven main chapters, plus a side case with counterfeit tickets, a parrot suit and a pierogi race
+- Pitch-by-pitch batting, with batting practice on the title screen
+- Three difficulty levels and ten animated endings
+- Voices for every character
+
+![Four scenes: Federal Street before the game, working a concession counter, the pierogi racers seen from inside a parrot suit, and fireworks after a grand slam](site/screens.jpg)
 
 ## Controls
 W A S D move, mouse or arrow keys look, Shift run, E use or talk, F or right mouse binoculars, Tab case file and map, Space next line, Esc pause.
@@ -9,9 +24,9 @@ Counter: 1 to 6 fill the tray, E serve, Q clear, R refuse. In the Parrot suit: c
 Questioning: Q press, F show evidence. At bat: left click swings away, right click or Space fouls the ball off.
 
 ## Work on it
-- `npm install`, then `node build.mjs` writes `dist/full-count.html`.
+- `npm install`, then `node build.mjs` writes `dist/full-count.html`. Open it in Chrome. It works without an internet connection.
 - Story and lines are in `src/script.js`, `src/fieldplay.js`, `src/prologue.js` (the four side chapters) and `src/beer.js`; people and evidence in `src/data.js`.
-- `node build.mjs --site` writes `dist/site.html` with share tags. Copy it to `games/full-count/index.html` in the basement-cable repo to update the public page. `node tests/cover.mjs` draws the cover.
+- Every push to `main` builds the game and updates the play page (`.github/workflows/pages.yml`). `node build.mjs --site` makes the same file at `dist/site.html`. `node tests/cover.mjs` draws the cover.
 - After changing a spoken line run `node tools/voices.mjs`. It records only new or changed lines. Then rebuild.
 - People: `tools/humans` bakes bodies, clothes and faces into `assets/people` (only needed to add new ones). Surfaces are in `src/surface.js`, concourse stands in `src/dress.js`, rooms in `src/rooms.js`.
 - The plot, twists and rules are in `DESIGN.md` (spoilers).
