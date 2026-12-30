@@ -139,3 +139,7 @@ The voice engine guesses at names, so `tools/say.mjs` corrects its sounds (Rourk
 - Epilogue dialog must agree with `fates()` in `src/script.js` and the solution map.
 - Never put a property called `off` on a Person: the foot solver uses it.
 - Check with `node tests/endings.mjs <id> [bad|mid]` (contact sheets), `node tests/skip.mjs`, `node tests/fails.mjs offcase`.
+
+## Markers must always work (Dec 30)
+- A marker never points at something that is still waiting on an optional step. The people on the Parrot's walk are optional: `meet()` in `src/prologue.js` moves on when you pass them or reach the door. Skipping the high five costs a little cover.
+- Check with `node tests/beeline.mjs 1 2 3 4 5 6 8 9 10 11` (a player who only follows the marker) and `node tests/parrotdoor.mjs`.
