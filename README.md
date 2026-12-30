@@ -21,7 +21,7 @@ Chrome, and the page is about 25 MB, so give it a moment to load.
 ## Controls
 W A S D move, mouse or arrow keys look, Shift run, E use or talk, F or right mouse binoculars, Tab case file and map, Space next line, Esc pause.
 Counter: 1 to 6 fill the tray, E serve, Q clear, R refuse. In the Parrot suit: click squawks, hold Space dances.
-Questioning: Q press, F show evidence. At bat: left click swings away, right click or Space fouls the ball off.
+Questioning: Q press, F show evidence. At bat: the ring closes on the ball, and on Rookie and Pro it turns green when it is time to swing. Left click swings away, right click or Space fouls the ball off.
 
 ## Work on it
 - `npm install`, then `node build.mjs` writes `dist/full-count.html`. Open it in Chrome. It works without an internet connection.
@@ -35,6 +35,7 @@ Questioning: Q press, F show evidence. At bat: left click swings away, right cli
 - `node tests/chapters.mjs 3` plays a chapter; add `slow` to let the lines run, `shots` for pictures.
 - `node tests/fails.mjs evac` runs a losing path: evac, relay, offcase, board, lazy, badtalk, chase, tail, save, guess, bird, pepper, room.
 - Side chapters are numbers 8 to 11: `node tests/chapters.mjs 9`, `tests/side.mjs 9` for pictures, `tests/chase.mjs` for the pierogi chase, `tests/dough.mjs` for the Dough Room, `tests/beer.mjs` for the beer.
+- `node tests/beeline.mjs 10` plays a chapter by only following the marker, and reports any marker with nothing to do at it.
 - `node tests/endings.mjs win` plays an ending and makes a contact sheet; `tests/skip.mjs` checks skipping and the Endings page.
 - `node tests/batsim.mjs .09 .12` samples the last at-bat for a player with that much timing and aim error.
 - `node tests/input.mjs`, `tests/fps.mjs`, `tests/fps2.mjs` and `tests/mix.mjs` check real input, frame rate and sound levels.

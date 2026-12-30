@@ -62,6 +62,7 @@ sound effects and score are generated in code. The people are baked from the Mak
 ## Batting and difficulty (added 28 December 2026)
 - `src/batting.js` decides everything about a swing. `contact()` turns timing error into direction (early pulls, late goes to right), height of the bat against the ball into launch angle, and both into exit speed. `flight()` flies the ball with drag, bounces and walls; `field()` sends the nearest fielder and works out the hit or the out. No result is scripted.
 - Three swings: left click, Shift for power (smaller sweet spot), right click or Space to foul it off. Repeated fouling gets harder.
+- When to swing (Dec 30): a ring closes into a band around the ball. It turns green inside the band on Rookie and Pro, orange when it is too late, and Rookie also shows the word SWING. Three evenly spaced beats sound, with the third on the ideal click. The band is as wide as the good-contact window. All-Star has no ring. Two early or late swings in a row bring a plain hint. `node tests/cue.mjs <level>` takes pictures of it.
 - Five pitches. Harlan starts hitters hard and finishes them soft, mostly out of the zone.
 - The pitcher you bat against (`deliver` and `mound` in `src/ballgame.js`, `deliver`, `sign` and `pump` poses in `src/people.js`): looks in, nods or shakes one off, winds up, lets go at 1.62 s from his real hand position, backs up to the rubber. The pitched ball has a dark rim, a glow, a trail and a ground shadow (`halo` and `trail` in `src/batting.js`). `node tests/pitch.mjs name level type` makes a film strip.
 - `src/atbats.js` has the three places you bat: Dutch's cage in chapter 6 (pass it and you learn how Harlan tips his pitches), the last at-bat, and practice from the title screen (open, home run round, down three in the ninth).
@@ -137,5 +138,11 @@ The voice engine guesses at names, so `tools/say.mjs` corrects its sounds (Rourk
 - The epilogue follows the story flags: Pell, Walt, Marlow, Stan and Josie (only with the side case), Lind, Ollie (parade after a win with all gates, new doors otherwise), then Casey by rating (95 and up, 60 to 94, below 60).
 - Enter skips: once to the epilogue, again to the last page. Space moves to the next line. The Endings page on the title screen replays what has been seen (`fullcount.ends` in localStorage).
 - Epilogue dialog must agree with `fates()` in `src/script.js` and the solution map.
-- Never put a property called `off` on a Person: the foot solver uses it.
+- Never put a property called `off`, `pl` or `e` on a Person: the figure code uses them.
+- New staging (Dec 30): `pile()` runs a team into a ring and leaves a gap on the camera side, `face()` softens the background, `mood()` tints a scene, `trophy()`, `ambulance()` and `ticketShot()` are the new props. A light with `em:1` stays on when the ballpark goes dark.
+- `node tests/endcost.mjs <id>` times a frame all the way through an ending. On Dec 30 the heaviest frames were about 29 ms before and 29 to 35 ms after.
 - Check with `node tests/endings.mjs <id> [bad|mid]` (contact sheets), `node tests/skip.mjs`, `node tests/fails.mjs offcase`.
+
+## Markers must always work (Dec 30)
+- A marker never points at something that is still waiting on an optional step. The people on the Parrot's walk are optional: `meet()` in `src/prologue.js` moves on when you pass them or reach the door. Skipping the high five costs a little cover.
+- Check with `node tests/beeline.mjs 1 2 3 4 5 6 8 9 10 11` (a player who only follows the marker) and `node tests/parrotdoor.mjs`.

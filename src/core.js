@@ -18,9 +18,9 @@ export const G={
 };
 // Difficulty. fly: fastball flight time; wt, wd: how far off the swing can be in time and aim; mark: when the landing spot of a pitch shows
 export const LEVELS=[
-  {id:0,t:'Rookie',d:'Slower pitches with their spot marked early. Patient suspects, longer clocks, and no limit on wrong answers.',fly:1.02,wt:.125,wd:.31,mark:.25,ring:1,green:1,edge:0,brk:.7,pips:7,tries:99,sus:.7,see:11,far:32,evac:60,relay:270,lind:-.35,grab:1.9,air:1.1,spread:0,signal:75,way:1e9,gate:15,cage:3,pro:1.45},
-  {id:1,t:'Pro',d:'The intended game. Real break on the ball, sharper eyes on you, and four chances to name the answer.',fly:.82,wt:.1,wd:.28,mark:.52,ring:1,green:0,edge:.5,brk:1,pips:4,tries:4,sus:1.15,see:14,far:25,evac:42,relay:200,lind:.1,grab:1.55,air:1,spread:.7,signal:110,way:1e9,gate:20.5,cage:5,pro:1.1},
-  {id:2,t:'All-Star',d:'Big-league speed and nothing on screen but the ball. Three mistakes and a suspect is done with you. Markers fade, and come back when you check the case file.',fly:.68,wt:.084,wd:.235,mark:9,ring:0,green:0,edge:1,brk:1.15,pips:3,tries:3,sus:1.6,see:16,far:23,evac:30,relay:150,lind:.3,grab:1.3,air:.95,spread:1,signal:1e9,way:7,gate:23,cage:6,pro:1.08}];
+  {id:0,t:'Rookie',d:'Slower pitches with their spot marked early. Patient suspects, longer clocks, and no limit on wrong answers.',fly:1.06,wt:.145,wd:.34,mark:.2,ring:1,green:1,edge:0,brk:.7,pips:7,tries:99,sus:.7,see:11,far:32,evac:60,relay:270,lind:-.35,grab:1.9,air:1.1,spread:0,signal:75,way:1e9,gate:15,cage:3,pro:1.45},
+  {id:1,t:'Pro',d:'The intended game. Real break on the ball, sharper eyes on you, and four chances to name the answer.',fly:.88,wt:.115,wd:.305,mark:.4,ring:1,green:1,edge:.5,brk:1,pips:4,tries:4,sus:1.15,see:14,far:25,evac:42,relay:200,lind:.1,grab:1.55,air:1,spread:.7,signal:110,way:1e9,gate:20.5,cage:5,pro:1.1},
+  {id:2,t:'All-Star',d:'Big-league speed and nothing on screen but the ball. Three mistakes and a suspect is done with you. Markers fade, and come back when you check the case file.',fly:.7,wt:.09,wd:.25,mark:9,ring:0,green:0,edge:1,brk:1.15,pips:3,tries:3,sus:1.6,see:16,far:23,evac:30,relay:150,lind:.3,grab:1.3,air:.95,spread:1,signal:1e9,way:7,gate:23,cage:6,pro:1.08}];
 export const LV=()=>LEVELS[G.opt.level]||LEVELS[1];
 export function newState(){return{chapter:1,clock:0,trust:70,evidence:[],flags:{},mistakes:0,startReal:0,inter:{}};}
 

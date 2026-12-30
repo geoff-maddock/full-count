@@ -4,8 +4,8 @@ import * as A from './audio.js';
 import {wall} from './stadium.js';
 // What happens after a Pittsburgh home run: ship's cannons on the center-field terrace, fireworks over the river, confetti, a flag and the boards.
 // Every spark, puff and scrap of paper is moved by its shader from the moment it was fired, so a show costs a few small uploads and four draw calls.
-const N=26000,NS=150,NC=900,R=Math.random;let H=null;
-const T={value:0},UH={value:720};
+const N=26000,NS=150,NC=1800,R=Math.random;let H=null;
+const T={value:0},FL={value:.03},UH={value:720};
 const attr=(g,k,n,w,inst)=>{const a=new(inst?THREE.InstancedBufferAttribute:THREE.BufferAttribute)(new Float32Array(n*w),w);a.setUsage(THREE.DynamicDrawUsage);g.setAttribute(k,a);return a;};
 // place in the air after t seconds with drag k and pull g
 const FLY='vec3 fly(vec3 o,vec3 v,float t,float k,float g){float e=(1.-exp(-k*t))/k;return o+v*e-vec3(0.,g/k*(t-e),0.);}';
@@ -35,10 +35,10 @@ function smoke(){const g=new THREE.InstancedBufferGeometry();g.setAttribute('pos
      }`});
   const o=new THREE.Mesh(g,m);o.renderOrder=7;o.frustumCulled=false;return o;}
 function paper(){const g=new THREE.InstancedBufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute([-1,-1,0,1,-1,0,1,1,0,-1,1,0],3));g.setIndex([0,1,2,0,2,3]);attr(g,'iO',NC,3,1);attr(g,'iV',NC,3,1);attr(g,'iA',NC,4,1);attr(g,'iC',NC,3,1);for(let i=0;i<NC;i++)g.attributes.iA.array[i*4]=-99;g.instanceCount=NC;
-  const m=new THREE.ShaderMaterial({uniforms:{uT:T},side:THREE.DoubleSide,
-    vertexShader:`attribute vec3 iO,iV,iC;attribute vec4 iA;uniform float uT;varying vec3 vC;${FLY}
+  const m=new THREE.ShaderMaterial({uniforms:{uT:T,uF:FL},side:THREE.DoubleSide,
+    vertexShader:`attribute vec3 iO,iV,iC;attribute vec4 iA;uniform float uT,uF;varying vec3 vC;${FLY}
      void main(){float t=uT-iA.x;if(t<=0.||t>iA.y){gl_Position=vec4(2.,2.,2.,1.);return;}vec3 p=fly(iO,iV,t,1.7,3.1);p.x+=sin(t*2.1+iA.z*40.)*.35;p.z+=cos(t*1.7+iA.z*70.)*.35;float a=t*(3.+iA.z*6.)+iA.z*50.,b=t*(2.+iA.w*5.);
-      vec3 q=vec3(position.x*.06,position.y*.036,0.);q.yz=mat2(cos(a),sin(a),-sin(a),cos(a))*q.yz;q.xz=mat2(cos(b),sin(b),-sin(b),cos(b))*q.xz;p.y=max(p.y,.03);gl_Position=projectionMatrix*viewMatrix*vec4(p+q,1.);vC=iC*(.55+.6*abs(cos(a)));}`,
+      vec3 q=vec3(position.x*.06,position.y*.036,0.);q.yz=mat2(cos(a),sin(a),-sin(a),cos(a))*q.yz;q.xz=mat2(cos(b),sin(b),-sin(b),cos(b))*q.xz;p.y=max(p.y,uF);gl_Position=projectionMatrix*viewMatrix*vec4(p+q,1.);vC=iC*(.55+.6*abs(cos(a)));}`,
     fragmentShader:`varying vec3 vC;void main(){gl_FragColor=vec4(vC,1.);
       #include <tonemapping_fragment>
       #include <colorspace_fragment>
@@ -80,15 +80,18 @@ export function hooplaTick(dt){if(!H)return;T.value+=dt;const t=T.value;for(let 
   const on=t<H.end;H.sp.visible=H.sm.visible=H.cf.visible=on;for(const c of H.guns){const u=t-c.t,k=u<0||u>1.6?0:u<.07?u/.07:Math.pow(1-(u-.07)/1.53,2);c.r.position.z=-.62*k;c.br.rotation.x=-.5-.1*k;}
   H.up=clamp(H.up+(t<H.upT?dt/2.2:-dt/4));H.fl.visible=H.up>0;H.fl.position.y=lerp(4.8,17.6,H.up*H.up*(3-2*H.up));}
 export function hooplaLight(hemi){hemi.color.copy(base);const bu=G.uniforms.uBurst.value.setRGB(0,0,0);if(!H||!H.glow.length)return;const t=T.value;let k=0;for(let i=H.glow.length-1;i>=0;i--){const q=H.glow[i],u=t-q.t;if(u>1.1){H.glow.splice(i,1);continue;}const a=q.k*Math.exp(-u*3.6);k+=a;tmp.setRGB(...q.c.map(x=>Math.min(1,x/2.6)));hemi.color.lerp(tmp,Math.min(.85,a*.8));bu.r+=tmp.r*a;bu.g+=tmp.g*a;bu.b+=tmp.b*a;}hemi.intensity+=Math.min(1.3,k*.9);}
-export function hooplaStop(){if(!H)return;H.q.length=0;H.end=H.upT=-1;H.up=0;H.glow.length=0;for(const o of[H.sp,H.sm,H.cf]){const a=o.geometry.attributes.aT||o.geometry.attributes.iA;for(let i=0;i<a.count;i++)a.array[i*4]=-99;a.clearUpdateRanges();a.needsUpdate=true;}for(const c of H.guns)c.t=-9;}
+export function hooplaStop(){if(!H)return;FL.value=.03;H.q.length=0;H.end=H.upT=-1;H.up=0;H.glow.length=0;for(const o of[H.sp,H.sm,H.cf]){const a=o.geometry.attributes.aT||o.geometry.attributes.iA;for(let i=0;i<a.count;i++)a.array[i*4]=-99;a.clearUpdateRanges();a.needsUpdate=true;}for(const c of H.guns)c.t=-9;}
 const at=(d,f)=>H.q.push({t:T.value+d,f});
 // the scoreboard for one frame of the show
 function board(b,r,t,runs){const g=b.S.board.g,on=Math.floor(t*3.2)%2;g.save();g.textAlign='center';g.textBaseline='middle';g.fillStyle=on?'#fdb827':'#0a0a0c';g.fillRect(0,0,1024,768);const X=(-t*260)%128;g.fillStyle=on?'#0a0a0c':'#fdb827';for(const y of[0,700])for(let i=-1;i<10;i++){g.beginPath();g.moveTo(X+i*128,y);g.lineTo(X+i*128+64,y);g.lineTo(X+i*128+104,y+68);g.lineTo(X+i*128+40,y+68);g.fill();}
   g.font=`800 ${runs==4?200:268}px ${FONT}`;const z=1+.05*Math.sin(t*9);g.translate(512,240);g.scale(z,z);g.fillText(runs==4?'GRAND':'HOME',0,0);g.fillText(runs==4?'SLAM':'RUN',0,runs==4?185:235);g.setTransform(1,0,0,1,0,0);g.font=`700 92px ${FONT}`;g.fillText(`ROURKE  ${r.ft} FT`,512,632);g.restore();b.S.board.needsUpdate=true;}
 // shells for the last pages, or paper alone over a street
-export function show(sec,o={}){if(!H)return;H.end=T.value+sec+6;if(o.street){for(let i=0;i<sec*2;i++)at(i*.5,()=>confetti([o.street.x-9+((i*7)%20),o.street.y+5,o.street.z+((i*5)%7)-3],70,5,3));return;}H.upT=T.value+sec+9;const C=['gold','white','gold','red','amber'],K=['ball','willow','ring','ball','crackle'];for(let i=0;i<sec*1.5;i++)at(.4+i*.66,()=>rocket(-52+((i*53)%150),84+((i*37)%30),-205-((i*17)%30),p=>burst(p,K[i%5],C[i%5],C[(i+2)%5],.9+R()*.3)));for(const d of[.2,3,6])at(d,()=>confetti([0,1,-12],160,9,11));}
+export function show(sec,o={}){if(!H)return;H.end=T.value+sec+6;FL.value=o.street?o.street.y+.04:.03;if(o.street){for(let i=0;i<sec*4;i++)at(i*.25,()=>confetti([o.street.x-10+((i*7)%22),o.street.y+5.5,o.street.z+((i*5)%9)-4],56,6,3));return;}const far=o.far||1;H.upT=T.value+sec+9;const C=['gold','white','gold','red','amber'],K=['ball','willow','ring','ball','crackle'];for(let i=0;i<sec*1.5;i++)at(.4+i*.66,()=>rocket((-52+((i*53)%150))*(o.w||1)+(o.x||0),(84+((i*37)%30))*(o.y||1),-(205+((i*17)%30))*far,p=>burst(p,K[i%5],C[i%5],C[(i+2)%5],.9+R()*.3)));for(const d of[.2,3,6])at(d,()=>confetti([0,1,-12],160,9,11));}
+// one charge going off: a flash, sparks and smoke that hangs. For the nights that end badly
+export function blast(p,k=1){if(!H)return;H.end=Math.max(H.end,T.value+7);const o=[p.x,p.y,p.z];puff(o,[0,0,0],.22,3*k,9*k,[5,2.6,.9,0]);for(let i=0;i<9;i++)puff([o[0]+(R()-.5)*2*k,o[1]+R()*k,o[2]+(R()-.5)*2*k],[(R()-.5)*7*k,3*k+R()*5*k,(R()-.5)*7*k],3.5+R()*2.5,1.2*k,(4+R()*3)*k,[.13,.115,.105,.5],1.1);
+  const w=[];for(let i=0;i<60;i++){const d=dir(),v=(7+R()*15)*k;for(let j=0;j<4;j++)w.push([o,[d[0]*v,Math.abs(d[1])*v,d[2]*v],[T.value,.5+R()*.9,j*.02,R()],COL.amber,[2,8,.09*k]]);}put(H.sp,'sp',N,w);H.glow.push({t:T.value,c:COL.amber,k:.5*k});}
 // the whole show. quiet: no cannons and no shells. A click or Space cuts it short
-export async function hoopla(b,r,o={}){const runs=o.runs||1,big=o.big||runs>1||r.ft>=430,loud=!o.quiet,t0=T.value,U=G.uniforms,st0=U.uStand.value,eb=G.exBase,msg=b.msg,E=loud?big?10.4:8.8:5.2,A0=loud?.95:.6,B0=loud?3.1:.6,C0=E-2.9;let skip=false,bt=-1,shot=0;G.gulf('hr');H.end=t0+E+6;H.upT=t0+E+9;
+export async function hoopla(b,r,o={}){const runs=o.runs||1,big=o.big||runs>1||r.ft>=430,loud=!o.quiet,t0=T.value,U=G.uniforms,st0=U.uStand.value,eb=G.exBase,msg=b.msg,E=loud?big?10.4:8.8:5.2,A0=loud?.95:.6,B0=loud?3.1:.6,C0=E-2.9;let skip=false,bt=-1,shot=0;FL.value=.03;G.gulf('hr');H.end=t0+E+6;H.upT=t0+E+9;
   const c0=H.guns[1].g.position,c3=H.guns[3].g.position,out=V3(0,0,1).applyQuaternion(H.guns[1].g.quaternion),side=V3(out.z,0,-out.x);if(side.x<0)side.negate();
   const f=()=>{const t=T.value-t0;U.uExcite.value=Math.max(U.uExcite.value,1.45);U.uStand.value=1;if(t-bt>.15){bt=t;board(b,r,t,runs);}if(t>.5&&(G.input.click||G.input.space)&&!G.paused)skip=true;};
   G.updaters.add(f);b.boards({t:runs==4?['GRAND SLAM','PITTSBURGH','SEE YOU LATER']:['HOME RUN','PITTSBURGH','SEE YOU LATER']});A.sfx('horn');

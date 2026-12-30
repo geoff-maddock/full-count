@@ -1,0 +1,4 @@
+// milliseconds to draw a frame all the way through an ending: PAGE=dist/x.html node tests/endcost.mjs <id> [seconds between samples]
+import {boot} from './play.mjs';const[,,id,gap='3']=process.argv;const{b,p}=await boot('',1512,860);await p.evaluate(id=>FC.G.watchEnd(id),id);const L=[];let t=0;
+while(t<200){await p.run(+gap,1/20);t+=+gap;const v=await p.evaluate(()=>{if(FC.G.watched)return null;const gl=FC.G.renderer.getContext(),px=new Uint8Array(4),q=[];for(let i=0;i<14;i++){const a=performance.now();FC.render();gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);q.push(performance.now()-a);}q.splice(0,4);q.sort((a,b)=>a-b);return[q[5],document.querySelector('#cine .cap')?.innerText?.replace(/\n/g,' ')||''];});if(!v)break;L.push([...v,t]);}
+L.sort((a,b)=>b[0]-a[0]);console.log(process.env.PAGE||'dist',id,'median',L[L.length>>1][0].toFixed(1),'heaviest',L.slice(0,4).map(v=>v[0].toFixed(1)+' '+v[1]+' @'+v[2]).join(', '));await b.close();
