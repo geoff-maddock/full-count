@@ -26,14 +26,20 @@ export function uiTick(dt){if(noteT!=null&&G.time>noteT){show('#note',false);not
   if(radioOn){const c=$('#radio canvas'),g=c.getContext('2d');g.clearRect(0,0,116,68);g.fillStyle='#ffb52e';for(let i=0;i<11;i++){const h=6+Math.abs(Math.sin(G.time*(7+i*1.3)+i*2))*(radioOn.live?48:3);g.fillRect(i*10.5,34-h/2,6,h);}}}
 // ---- speech. Lines wait for their own length; Space or click moves on early.
 export let skip=false;export function askSkip(){skip=true;}
+// one voice at a time: a new line waits for the one being spoken, and cuts in after a few seconds
+let sayId=0;export const as=(name,line)=>({...line,as:name});
 export async function say(line,o={}){if(!line)return;if(Array.isArray(line)){for(const l of line)await say(l,o);return;}
-  if(line.o)o={...o,...line.o};const c=CAST[line.who];let key=keyOf(line.who,line.text);if(line.who=='ME'&&G.opt.casey=='low')key+='L';const mute=line.who=='ME'&&G.opt.casey=='off';const rd=o.radio||line.radio;const name=line.who=='AN'?'Radio broadcast':c[0];
+  const q0=G.time;while(G.time<sayEnd&&G.time-q0<3.5)await until(()=>G.time>=sayEnd||G.time-q0>=3.5);if(G.time<sayEnd)stopVoice();const id=++sayId;
+  if(line.o)o={...o,...line.o};const c=CAST[line.who];let key=keyOf(line.who,line.text);if(line.who=='ME'&&G.opt.casey=='low')key+='L';const mute=line.who=='ME'&&G.opt.casey=='off';const rd=o.radio||line.radio;const name=line.as||(line.who=='AN'?'Radio broadcast':c[0]);
   if(rd){sfx('on');radioOn={live:true};$('#radio .n').textContent=c[0];$('#radio .c').textContent=(o.ch||line.ch||(G.s?.flags.ch4&&line.who!='MA'?4:1))==4?'Channel 4':'Channel 1';show('#radio');}
   const dr=line.who=='ME'?clamp((G.drunk||0)*1.2-.2):0;const d=voiceDur(key,line.text)/(1-dr*.16);if(!mute)voice(key,rd?'radio':line.who=='TP'?'radio':null,1,dr);if(o.npc){o.npc.talk=d;}
   if(G.opt.subs){$('#sub').innerHTML=`<div class="n">${name}</div><div class="x">${esc(dr>.15?slur(line.text,dr):line.text)}</div>`;show('#sub');}
-  skip=false;const st=G.time,end=G.time+d+(o.gap??.22);sayEnd=end;await until(()=>G.time>=end||(skip&&G.time>st+.25&&!o.noskip));if(skip)stopVoice();skip=false;if(o.npc)o.npc.talk=0;show('#sub',false);if(rd){sfx('off');radioOn=null;const t=G.time;setTimeout(()=>{if(!radioOn)show('#radio',false);},350);}}
+  skip=false;const st=G.time,end=G.time+d+(o.gap??.22);sayEnd=end;await until(()=>G.time>=end||(skip&&G.time>st+.25&&!o.noskip));if(o.npc)o.npc.talk=0;if(id!=sayId){if(rd)sfx('off');return;}if(skip)stopVoice();skip=false;sayEnd=G.time;lastSay=G.time;show('#sub',false);if(rd){sfx('off');radioOn=null;const t=G.time;setTimeout(()=>{if(!radioOn)show('#radio',false);},350);}}
 const slur=(t,k)=>t.split(' ').map((w,i)=>{const h=(w.length*7+i*13)%17/17;w=w.replace(/s(?=[a-z])/g,(c,j)=>h<k?'sh':c).replace(/S(?=[a-z])/g,h<k?'Sh':'S');if(h<k*.4&&/[aeo]/.test(w))w=w.replace(/[aeo]/,c=>c+c+c);return h>.8&&k>.6&&i%4==2?w+' *hic*':w;}).join(' ');
-let sayEnd=0;export const saying=()=>G.time<sayEnd;
+let sayEnd=0,lastSay=-9;export const saying=()=>G.time<sayEnd;
+// somebody is in the middle of a conversation, even between two lines of it
+export const talking=()=>G.busy>0||G.time<sayEnd||G.time-lastSay<.12;export function hush(){sayEnd=0;lastSay=-9;G.busy=0;}
+export async function busy(fn){G.busy=(G.busy||0)+1;try{return await fn();}finally{G.busy=Math.max(0,G.busy-1);}}
 export const rad=(l,o={})=>say(l,{...o,radio:true});
 export function pa(line){voice(keyOf(line.who,line.text),'pa');}
 // ---- choices
