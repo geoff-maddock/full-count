@@ -3,7 +3,7 @@
 
 A real-time thriller in one hour of Game Seven. First person, 3D, browser. One HTML file.
 
-**Pitch.** You are Casey Rourke, a federal event-security agent on a dull post at the last game of
+**Pitch.** You are Casey Rourke, a ballpark security guard on a dull post at the last game of
 the World Series. A call says that when the last out is made, people will die. The game is the
 countdown: you cannot stop it, you cannot empty the park, and you cannot let it end until you know
 what the threat is.
@@ -17,27 +17,35 @@ that wall), six Halcyon gates, 41,000 people. No current players and no club log
 
 ## The truth (what really happened)
 - Six years ago a fire alarm at **Corliss Arena** sent a crowd at Halcyon magnetic doors. The doors locked
-  instead of releasing. 41 died. The settlement was sealed. Halcyon's doors are in this ballpark.
-- **Adrian Pell** (Halcyon CEO) staged a fake emergency for tonight: lights drop at the final out, six loud
-  bangs in the concourse, the doors swing open, and Halcyon gets a national contract. No bomb. Nobody hurt.
-- **Theo Lind** (pyro tech, in debt) was paid to add the bangs, told it was a publicity stunt.
-- **Dean Marlow**, the voice on your walkie, gave the order at Corliss on Halcyon's word. He found Pell's plan
-  and flipped the door loop so the doors lock. He thinks only Pell's own gate, D, is affected. It is all six.
+  instead of releasing. 41 died. The settlement was sealed. Halcyon's doors are in this ballpark. The park holds a
+  moment of silence for them before chapter 1.
+- **Casey Rourke** was a new guard at Corliss and sent people to the doors on a radio order. Casey never learned who gave it.
+- **Adrian Pell** (Halcyon CEO) invented **Last Out**, a group that called hoax bomb threats in to Cleveland and Detroit
+  this season, so that people would believe tonight's. At the final out his program puts a bomb message on every screen,
+  cuts the lights, fires six noise and smoke charges under the stands (behind the crowd) and opens every gate. He expects
+  a calm four-minute exit, on camera, at Gate D. No bomb. The program treats a stopped game as a finished one, runs early
+  if it loses its signal, and is locked so nobody can cancel it. With no gates left to run it has nothing to do.
+- **Theo Lind** (pyro tech, in debt) was paid to add the charges and told it was a publicity stunt.
+- **Dean Marlow**, the voice on your walkie, gave the order at Corliss on Halcyon's word. For six years nobody would open
+  the file. He reversed what he thinks is one gate, D, so Pell's own door fails on live TV. All six share the loop. He does
+  not know about the bomb message. Walt's call was recorded, so he had to report it, and he turned it into a Last Out threat.
 - **Walt Brandt** (door electrician) lost his daughter Annie at Corliss. He found the fault and made the call.
-  He never said "bomb". He said "doors". Marlow changed the message when he relayed it.
+  He never said "bomb" or "Last Out". He said "doors".
+- **Ruth Castellan** was the lawyer for Corliss Arena. She wrote the sealed settlement and ignored Marlow's letters.
+- **Priya Nair** heard the real recording early and kept quiet because she was scared.
 
 ## Twists
 1. The caller is a warning, not a threat. 2. There is no bomb: the crowd is the weapon.
 3. The threat was staged by the man selling the cure. 4. Evacuating is the trap.
-5. The insider is the voice that has been guiding you. 6. Even with him caught, the doors lock when
+5. The insider is the voice that has been guiding you, and the voice that gave Casey the order at Corliss. 6. Even with him caught, the doors lock when
 the game ends, so the at-bat has to last until six gates are cleared by hand.
 
 ## Chapters (clock runs 1:1 in play, jumps at the breaks)
 1. ROUTINE 9:02 bottom 6: lost boy, spotting with binoculars, the call.
 2. THE CALLER 9:19 top 7: service phone, tail the electrician, interrogate Walt.
 3. SIX BANGS 9:36 bottom 7: search the pyro cage, chase Lind, interrogate him. Board: what is the weapon?
-4. SUITE 12 9:52 top 8: search the suite, interrogate Pell, stop the evacuation.
-5. POST ONE 10:08 bottom 8: trace the signal, prove who the insider is, search the command post.
+4. SUITE 12 9:52 top 8: search the suite, interrogate Pell, stop the evacuation (ordered by Ruth).
+5. POST ONE 10:08 bottom 8: trace the signal, question Castellan and Priya, prove who the insider is, search the command post.
 6. LEFT FIELD 10:21 top 9: play the outfield, enter the scoreboard, face Marlow, pull the relays.
 7. FULL COUNT 10:34 bottom 9: bat until six gates are clear, then let it end.
 
@@ -146,3 +154,9 @@ The voice engine guesses at names, so `tools/say.mjs` corrects its sounds (Rourk
 ## Markers must always work (Dec 30)
 - A marker never points at something that is still waiting on an optional step. The people on the Parrot's walk are optional: `meet()` in `src/prologue.js` moves on when you pass them or reach the door. Skipping the high five costs a little cover.
 - Check with `node tests/beeline.mjs 1 2 3 4 5 6 8 9 10 11` (a player who only follows the marker) and `node tests/parrotdoor.mjs`.
+
+## Main plot rewrite (Dec 31)
+- The user asked for a backstory the player can't miss, a believable reason to run (a planted fake group behind the bomb), a stronger motive for Marlow and a round of suspects. The truth section above is the result.
+- Pulling the relays takes away hand control and Marlow's view of the gates, so Walt can start. The program itself stays live until all six gates are fixed. If the at-bat ends early, `alarm()` in `src/endings.js` shows it running.
+- Last Out is made up. Never tie it to a real group, cause or people.
+- `node tests/plot.mjs silence|clip|suite|suspects` takes pictures of the new scenes.

@@ -5,6 +5,7 @@ const FIX=[
   [/klˈɛmɛnt/g,'kləmˈɛnti'],                         // Clemente
   [/tˈævɛɹz|tˈaveəz|tˈævɛəz|tˈævɑːz/g,'təvˈɑːɹɛz'],  // Tavares
   [/kˈæsɛlən|kˈasɛlən/g,'kˈæstələn'],                // Castellan
+  [/pɹˈɪjə nˈɛɹ/g,'pɹˈiːjə nˈaɪɚ'],                  // Priya Nair
   [/kjˈuːbɪˌ?æk|kjˈuːbɪˌ?ak/g,'kˈuːbiˌæk'],          // Kubiak
   [/kɹˈɑːl|kɹˈɒl/g,'kɹˈoʊl'],                        // Krol
   [/lˈɪndkvɪst/g,'lˈɪndkwɪst'],                      // Lindqvist

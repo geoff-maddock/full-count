@@ -1,5 +1,5 @@
 // close stills of key moments: node tests/stills.mjs <chapter>
-import {boot} from './play.mjs';import fs from 'fs';const n=+process.argv[2];const {b,p}=await boot();const E=['ollie','duke','relay','gatesheet','stub','meter','diagram','clip','permit','cues','wrist','release','log','tape','repeater'];const cut={2:3,3:8,4:11,5:13,6:15,7:15}[n]||0;
+import {boot} from './play.mjs';import fs from 'fs';const n=+process.argv[2];const {b,p}=await boot();const E=['ollie','duke','relay','gatesheet','stub','meter','diagram','clip','permit','cues','wrist','release','lastout','log','tape','repeater','badge','settle','priya'];const cut={2:3,3:8,4:11,5:13,6:15,7:15}[n]||0;
 await p.evaluate(fs.readFileSync('tests/bot.js','utf8'));await p.evaluate(([n,e])=>{FC.begin(n);FC.G.s.evidence=e;FC.G.s.flags={walt:1,pull:1,marlow:1,ch4:n>4?1:0};localStorage.setItem('fullcount.save',JSON.stringify({s:FC.G.s}));FC.begin(n,true);BOT.fast=1;},[n,E.slice(0,cut)]);await p.evaluate(fs.readFileSync('tests/special.js','utf8'));
 let i=0;const at=async(cond,extra=0,s=400)=>{const r=await p.evaluate(([s,c])=>BOT.run(s,1/20,eval('()=>'+c)),[s,cond]);if(extra)await p.run(extra);await p.shot(`s${n}-${i++}`);if(r!='ok')console.log(n,i-1,cond,r);};
 const obj=s=>`(FC.G.s.obj||'').startsWith('${s}')`;const nohide="!document.querySelector('#talk.hide')";

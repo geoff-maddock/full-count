@@ -1,0 +1,7 @@
+// pictures of the main-plot scenes: node tests/plot.mjs <silence|clip|suite|suspects|board>
+import {boot} from './play.mjs';import fs from 'fs';const c=process.argv[2];const {b,p}=await boot('',1280,720);const E=['ollie','duke','relay','gatesheet','stub','meter','diagram','clip','permit','cues','wrist','release','lastout','log','tape','repeater','badge','settle','priya'];
+const {n,e}={silence:{n:1,e:0},clip:{n:2,e:3},suite:{n:4,e:11},suspects:{n:5,e:14}}[c];
+await p.evaluate(fs.readFileSync('tests/bot.js','utf8'));await p.evaluate(([n,ev])=>{FC.begin(n);FC.G.s.evidence=ev;BOT.fast=1;window.__n=n;},[n,E.slice(0,e)]);await p.evaluate(fs.readFileSync('tests/special.js','utf8'));
+const want={silence:[/Please stand/,/moment of silence/,'+4','end'],clip:[/Forty-one people died/,/Annie was at Corliss/,/I sent people/,/get anybody|let anybody tell/],suite:[/letters from Last Out/,/There is no Last Out/,/Open every gate/,/runs by itself/,/Post One\. That/],suspects:[/live interview/,/lawyer for Corliss/,/under the desk/,'ded',/He was the voice/,/How do/]}[c];
+let i=0;for(const w of want){const r=w=='+4'?(await p.run(3.2),'ok'):w=='end'?'ok':await p.evaluate(([w,d])=>BOT.run(400,1/20,()=>d?FC.G.ded:FC.G.s.chapter>window.__n||new RegExp(w).test(document.querySelector('#sub')?.innerText||'')),[w.source||'',w=='ded']);await p.run(.6);await p.shot(`plot-${c}-${i++}`);console.log(c,String(w),r,await p.evaluate(()=>[FC.G.s?.obj,window.__err||'']));}
+await b.close();
