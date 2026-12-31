@@ -167,3 +167,10 @@ The voice engine guesses at names, so `tools/say.mjs` corrects its sounds (Rourk
 - Two officers hold Pell after chapter 4. Marlow hears that in chapter 6 and wants the door to fail on television anyway.
 - Ruth answers each wrong item in the evacuation with its own line. If Walt's interrogation fails, he still says he never mentioned a device.
 - Papers match the lines: the load sheet adds up to 48 and 6, the press release has its headline, the laptop shows the three letters, the door screen says LOCKED during the game. `node tests/papers.mjs` takes close-ups.
+
+## Three more passes (Dec 31)
+- One voice at a time: `say` waits for the line being spoken. Pressing E while somebody is talking is remembered and acts when they finish (`UI.talking`, `UI.busy`). A `use` that has to work during chatter takes `any:1`.
+- `call` clears the objective when it starts, so a finished one never stays on screen.
+- A borrowed voice can carry its own name: `as('COOK',C1`...`)`.
+- Orders at Pierogi Yard are read above the tray buttons. Game Seven is played on October 31, and the ID card and Walt's calendar both say so.
+- `node tests/lines.mjs 4` takes one picture for every spoken line and menu of a chapter. `node tests/odd.mjs 4` pauses, mashes keys, restarts, quits and does things out of order.
