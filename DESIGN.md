@@ -9,7 +9,7 @@ countdown: you cannot stop it, you cannot empty the park, and you cannot let it 
 what the threat is.
 
 **Interpretations.** "24 style" = real-time clock, split screens, cliffhanger breaks, betrayal inside
-the agency. Agent, agency, players and story are original. **Setting (asked for by the user):** the
+the command post. People, companies, Last Out, players and story are original. **Setting (asked for by the user):** the
 Pittsburgh Pirates at PNC Park. Real: fence distances and heights, the 21-foot Clemente Wall, statues by
 gate, bridges, skyline. The visitors are Baltimore, for the 1971 and 1979 Series.
 Liberties: the hand-operated board in left is a copy of the Forbes Field one (chapter 6 needs a door in
@@ -160,3 +160,10 @@ The voice engine guesses at names, so `tools/say.mjs` corrects its sounds (Rourk
 - Pulling the relays takes away hand control and Marlow's view of the gates, so Walt can start. The program itself stays live until all six gates are fixed. If the at-bat ends early, `alarm()` in `src/endings.js` shows it running.
 - Last Out is made up. Never tie it to a real group, cause or people.
 - `node tests/plot.mjs silence|clip|suite|suspects` takes pictures of the new scenes.
+
+## Second pass on the new plot (Dec 31)
+- The doors were changed from a computer, so everyone now says the signal was "reversed", never that wires were switched.
+- Post One's door record covers the time before the game only. Marlow is still inside in it, and has left by the time Casey gets there.
+- Two officers hold Pell after chapter 4. Marlow hears that in chapter 6 and wants the door to fail on television anyway.
+- Ruth answers each wrong item in the evacuation with its own line. If Walt's interrogation fails, he still says he never mentioned a device.
+- Papers match the lines: the load sheet adds up to 48 and 6, the press release has its headline, the laptop shows the three letters, the door screen says LOCKED during the game. `node tests/papers.mjs` takes close-ups.

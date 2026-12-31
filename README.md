@@ -4,8 +4,8 @@
 
 [![Full Count: an undercover agent talks into a radio at home plate of a night ballpark, with the Pittsburgh skyline behind the outfield](site/cover.jpg)](https://geoff-maddock.github.io/full-count/)
 
-A first-person thriller set during Game Seven of the World Series at PNC Park. You are Casey Rourke, a security
-agent on a quiet post, when a call says something will happen at the last out. Follow the clues over your radio,
+A first-person thriller set during Game Seven of the World Series at PNC Park. You are Casey Rourke, a ballpark
+security agent on a quiet post, when a call says something will happen at the last out. Follow the clues over your radio,
 tail and question people, go undercover as a player, and find out who is behind it before the game ends.
 
 It's free and there's nothing to install. You need a computer with a keyboard and mouse. It was made and tested in

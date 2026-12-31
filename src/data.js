@@ -5,7 +5,7 @@ export const EV={
  gatesheet:{t:'Gate C sign-in sheet',d:'W. Brandt, door electrician. In at 6:05 PM, out at 6:31. Officer Tavares had him in sight the whole time.'},
  stub:{t:'Laminated ticket stub',d:'Corliss Arena, six years ago. General admission. “ANNIE” written on the back. Found behind the Gate C phone.'},
  meter:{t:'The Gate B test',d:'You watched the door panel turn to OPEN. The electrician pulled with his full weight. The door stayed locked.'},
- diagram:{t:'Walt’s wiring sketch',d:'All six gates on ONE loop. The open and lock wires are crossed: told to open, they lock. Loop runs C, A, E, B, D, F.'},
+ diagram:{t:'Walt’s wiring sketch',d:'All six gates on ONE loop. The signal is reversed: told to open, they lock. Loop runs C, A, E, B, D, F.'},
  clip:{t:'Newspaper clipping',d:'“41 DEAD AT CORLISS. Halcyon doors locked during alarm. The commander who sent the crowd to them has not been named. The settlement is sealed.”'},
  permit:{t:'Pyro permit and load sheet',d:'The permit lists 48 rooftop shells. The load sheet adds six noise and smoke charges, “under the stands, facing the gates, one for each gate.”'},
  cues:{t:'Cue sheet',d:'CUE 1, automatic. When the scoreboard posts FINAL, or the game is stopped: message 3 on every screen, house lights out, all six charges, all gates OPEN.'},
@@ -15,7 +15,7 @@ export const EV={
  log:{t:'Door change log',d:'6:12 PM tonight. Door loop reversed, so “open” now means “lock.” Remote reset disabled. Login: W. BRANDT. Sent from terminal: POST ONE.'},
  tape:{t:'The original tip call',d:'“When the last out is made, the doors won’t open. Don’t let them run at the doors.” Eleven seconds. No device.'},
  repeater:{t:'Hidden radio repeater',d:'Taped under a cart. Asset tag POST ONE-07. It passes door commands to something in left field.'},
- badge:{t:'Post One door record',d:'R. Castellan, in 5:48, out 6:05. P. Nair, in 6:08, out 6:15. D. Marlow, in 5:30, no exit. No record of W. Brandt.'},
+ badge:{t:'Post One door record',d:'Before the game. D. Marlow, in 5:30, did not leave. R. Castellan, in 5:48, out 6:05. P. Nair, in 6:08, out 6:15. No record of W. Brandt.'},
  settle:{t:'Corliss settlement',d:'Sealed. Written by R. Castellan, counsel for the arena. Page nine: “The order to send the crowd to the doors was given over the radio by D. Marlow.”'},
  priya:{t:'Priya’s account',d:'At 6:12 she was under a desk in Post One, fixing a monitor for Marlow. She heard somebody typing behind her. She kept the recording to herself because she was scared.'},
  // side stories
